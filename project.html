@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0c0b">
+  <meta name="description" content="唐龙的产品体验与视觉设计案例。阅读项目背景、设计思路与完整方案。">
+  <title>项目案例 — 唐龙</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="project.css">
+</head>
+<body class="case-page">
+  <a class="case-skip" href="#case-content">跳到项目内容</a>
+  <header class="case-header">
+    <div class="case-breadcrumb"><a class="case-back" href="index.html#work">← 全部作品</a><span aria-hidden="true">/</span><span id="case-short-title">项目案例</span></div>
+    <nav class="case-switcher" id="case-switcher" aria-label="切换作品"></nav>
+  </header>
+  <main id="case-content">
+    <div id="case-layout" class="case-layout" hidden>
+      <aside class="case-sidebar" aria-label="案例阅读导航">
+        <a class="case-author" href="index.html"><b>TL<span>®</span></b><span>唐龙<br>产品体验设计师</span></a>
+        <nav class="case-outline" id="case-outline" aria-label="本页目录"></nav>
+        <div class="case-reading"><span id="case-position">项目概览</span><div class="case-progress" role="progressbar" aria-label="案例阅读进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="case-progress-fill"></i></div><a class="case-download" id="case-download" href="index.html#work" download>下载原始 PDF <span>↓</span></a></div>
+      </aside>
+      <article class="case-article">
+        <section class="case-intro" id="overview" aria-labelledby="case-title">
+          <div class="case-intro-top"><span id="case-category"></span><span id="case-number"></span></div>
+          <h1 id="case-title">项目案例</h1>
+          <p id="case-description" class="case-description"></p>
+          <dl class="case-facts" id="case-facts"></dl>
+          <div class="case-cover" id="case-cover"></div>
+          <div class="case-intro-bottom"><span>从背景到方案，完整展开。</span><a href="#chapter-1">开始阅读 ↓</a></div>
+        </section>
+        <div class="case-chapters" id="case-pages"></div>
+        <section class="case-next" id="case-next" aria-labelledby="next-title"><div class="case-next-top"><span>继续探索</span><a href="index.html#work">全部作品 ↗</a></div><a class="case-next-link" id="case-next-link" href="index.html#work"><div><p>下一个作品</p><h2 id="next-title"></h2><span class="case-next-category" id="next-category"></span></div><span class="case-next-arrow" aria-hidden="true">↗</span><img id="next-cover" alt="" loading="lazy"></a></section>
+        <footer class="case-footer"><span>© 2026 唐龙 · TANG LONG</span><a id="case-download-footer" href="index.html#work" download>下载 PDF ↓</a><a href="#overview">回到顶部 ↑</a><a href="mailto:asnelchina@163.com">聊聊设计 ↗</a></footer>
+      </article>
+    </div>
+    <div class="case-error" id="case-error" hidden><h2>找不到这个案例</h2><a href="index.html#work">返回作品列表 ↗</a></div>
+    <noscript><p class="case-noscript">开启 JavaScript 即可阅读完整案例，或<a href="index.html#work">返回作品列表</a>。</p></noscript>
+  </main>
+  <dialog class="artwork-dialog" id="artwork-dialog" aria-label="作品细节大图"><div class="artwork-toolbar"><span id="artwork-caption">作品细节</span><button id="artwork-zoom" type="button" aria-pressed="false">查看原尺寸</button><button id="artwork-close" type="button" aria-label="关闭大图">关闭 ×</button></div><div class="artwork-scroll" id="artwork-scroll"><img id="artwork-image" alt=""></div></dialog>
+  <script src="project.js"></script>
+</body>
+</html>
