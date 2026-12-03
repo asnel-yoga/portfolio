@@ -1,0 +1,254 @@
+{
+  "assets/01-flow.pdf": {
+    "size": 3763,
+    "git_sha": "93ec7ffaf43ed8985375a9be4d17f8143dee4c33"
+  },
+  "assets/01-group-buy-detail.pdf": {
+    "size": 17786802,
+    "git_sha": "9bf90b2dfb02e99a8b74bcb55fe2a06f6ff58cb9"
+  },
+  "assets/02-fentiao-managed-ads.pdf": {
+    "size": 3990725,
+    "git_sha": "3b1061ac89abfe28fa806d424fc99f1f54e5baa1"
+  },
+  "assets/02-fieldnotes.pdf": {
+    "size": 3768,
+    "git_sha": "8ec7a63a548a386a0d7c0a6d4e8d218ba8c7594a"
+  },
+  "assets/03-soma.pdf": {
+    "size": 3725,
+    "git_sha": "f997ac27c15f1c2fc674ab9ae640aaf59f887ef8"
+  },
+  "assets/03-sst-merchant-platform.pdf": {
+    "size": 38332263,
+    "git_sha": "2139cac20c163ed491c237f5bf2c2f2d2bddb808"
+  },
+  "assets/04-private-message-conference.pdf": {
+    "size": 7368215,
+    "git_sha": "ac8c8b46a0e6b746ee59354e3b775b0f13bb9263"
+  },
+  "assets/04-visual-design-collection.pdf": {
+    "size": 31843040,
+    "git_sha": "e10f7168ed86323294544a0a9f7a71ad84f45941"
+  },
+  "assets/05-live-dashboard.pdf": {
+    "size": 23482024,
+    "git_sha": "18c18bf548d4ff7f401b158ff9df5d22cdac6c33"
+  },
+  "assets/06-campaign-h5.pdf": {
+    "size": 1097912,
+    "git_sha": "992561e506a413a983ede500945404bb15ef4b26"
+  },
+  "assets/black-metal-balloon.png": {
+    "size": 712281,
+    "git_sha": "d6e036014023d767a6427dea55a1ecdf82b1240d"
+  },
+  "assets/covers/01-group-buy-detail.jpg": {
+    "size": 143047,
+    "git_sha": "9f84cd6f564ad8c26d1a8e35e545dc735e5e2aa1"
+  },
+  "assets/covers/02-fentiao-managed-ads.jpg": {
+    "size": 97446,
+    "git_sha": "6d4bc92791ee60b473c13fc62905647145536485"
+  },
+  "assets/covers/03-sst-merchant-platform.jpg": {
+    "size": 92330,
+    "git_sha": "4f7dbd829e68df475d2a909eac02490c9b130c0c"
+  },
+  "assets/covers/04-private-message-conference.jpg": {
+    "size": 83275,
+    "git_sha": "f88212cb6afd153ffc54a35b96db0cd1760163b3"
+  },
+  "assets/covers/05-live-dashboard.jpg": {
+    "size": 110830,
+    "git_sha": "1225a5fc603b2eefd5808a414079aa9f947744d8"
+  },
+  "assets/covers/06-campaign-h5.jpg": {
+    "size": 168778,
+    "git_sha": "23222a6d3dbeb9ce1c807426fb95022119fc2faa"
+  },
+  "assets/create-sample-pdfs.py": {
+    "size": 6832,
+    "git_sha": "c5fd3382be43fd8ea2a3c662dfc304860fe358f3"
+  },
+  "assets/pages/fentiao-managed-ads/page-01.jpg": {
+    "size": 190486,
+    "git_sha": "80a2bfbd2a2b667829cc2eef07c40cdf68cdcce1"
+  },
+  "assets/pages/fentiao-managed-ads/page-02.jpg": {
+    "size": 118351,
+    "git_sha": "15fcb294b8c9c6c164e1f37984aff7303e8bf0c0"
+  },
+  "assets/pages/fentiao-managed-ads/page-03.jpg": {
+    "size": 207628,
+    "git_sha": "56c0bccef1097bfb9b92d381fd693bb9bdccadea"
+  },
+  "assets/pages/fentiao-managed-ads/page-04.jpg": {
+    "size": 200603,
+    "git_sha": "864d0a54c9eb43469167622e31b7dcfab909c58e"
+  },
+  "assets/pages/fentiao-managed-ads/page-05.jpg": {
+    "size": 192155,
+    "git_sha": "2495fe52a1d9ad984ed96aaddac8894f755ee2cc"
+  },
+  "assets/pages/fentiao-managed-ads/page-06.jpg": {
+    "size": 169369,
+    "git_sha": "c9ca78dbd9d47b60f0720cd7bc5f1db531df4298"
+  },
+  "assets/pages/fentiao-managed-ads/page-07.jpg": {
+    "size": 176729,
+    "git_sha": "eff5583f742e89fed460006a1f72f205ecd89e1c"
+  },
+  "assets/pages/fentiao-managed-ads/page-08.jpg": {
+    "size": 166938,
+    "git_sha": "70d741c9c04ceb29da4300518b241f4bfaf78276"
+  },
+  "assets/pages/fentiao-managed-ads/page-09.jpg": {
+    "size": 177305,
+    "git_sha": "5742d752b6015815fff933a2ff9e9b03917f52b3"
+  },
+  "assets/pages/fentiao-managed-ads/page-10.jpg": {
+    "size": 101307,
+    "git_sha": "d1d2047b65c324c1a693e259dea8d9fb69ea5046"
+  },
+  "assets/pages/group-buy-detail/page-01.jpg": {
+    "size": 284329,
+    "git_sha": "6c9313f62a2f88fdb090b6e55378245bce8368eb"
+  },
+  "assets/pages/group-buy-detail/page-02.jpg": {
+    "size": 114117,
+    "git_sha": "58174fed0259ca2f05d8b95a817ae4e17e8a2357"
+  },
+  "assets/pages/group-buy-detail/page-03.jpg": {
+    "size": 296418,
+    "git_sha": "f7703d8bd9c10d5d116fef44351f0e8f600dffdd"
+  },
+  "assets/pages/group-buy-detail/page-04.jpg": {
+    "size": 191426,
+    "git_sha": "a8eae0a55859d40af02fe377ad7e13d18999d813"
+  },
+  "assets/pages/group-buy-detail/page-05.jpg": {
+    "size": 169920,
+    "git_sha": "de686574daaa8db1e1693f2ddbc4178bc5c51527"
+  },
+  "assets/pages/group-buy-detail/page-06.jpg": {
+    "size": 272331,
+    "git_sha": "4f10f747c7a4fe4f36db59a3aac2d35638d6b974"
+  },
+  "assets/pages/group-buy-detail/page-07.jpg": {
+    "size": 250955,
+    "git_sha": "2e7d9a9733e3fedf8dc52537521d9d8f4aaefb1d"
+  },
+  "assets/pages/group-buy-detail/page-08.jpg": {
+    "size": 306719,
+    "git_sha": "930994f22ea462f6b8ddf6024e74a4c072824a61"
+  },
+  "assets/pages/group-buy-detail/page-09.jpg": {
+    "size": 227767,
+    "git_sha": "8c6f03ef2aad78771e3db5330f2dae846846755b"
+  },
+  "assets/pages/group-buy-detail/page-10.jpg": {
+    "size": 77614,
+    "git_sha": "7ab3966c7db4d006cc2bef9055463edd1406540d"
+  },
+  "assets/pages/sst-merchant-platform/page-01.jpg": {
+    "size": 215684,
+    "git_sha": "19b5dbb5fe2d7804f06a82072434f7a6c96263f9"
+  },
+  "assets/pages/sst-merchant-platform/page-02.jpg": {
+    "size": 157961,
+    "git_sha": "876642eedbb00b0578e2586bcf166394bf290279"
+  },
+  "assets/pages/sst-merchant-platform/page-03.jpg": {
+    "size": 132405,
+    "git_sha": "fded82467b1ecc3a1ddb49f952684d6ecf6e3ae5"
+  },
+  "assets/pages/sst-merchant-platform/page-04.jpg": {
+    "size": 94991,
+    "git_sha": "f1f67fdd16fbb4dcdcae8137be40d41ed11d1092"
+  },
+  "assets/pages/sst-merchant-platform/page-05.jpg": {
+    "size": 195496,
+    "git_sha": "df99c741493e0f77ce1a0454c5098dd84a783b81"
+  },
+  "assets/pages/sst-merchant-platform/page-06.jpg": {
+    "size": 213320,
+    "git_sha": "b28ee4d87e43615c78612a0b13f3d5358031c1b4"
+  },
+  "assets/pages/sst-merchant-platform/page-07.jpg": {
+    "size": 215549,
+    "git_sha": "5f51127ea4aee995da9564a69bee019b36dcf64f"
+  },
+  "assets/pages/sst-merchant-platform/page-08.jpg": {
+    "size": 184917,
+    "git_sha": "917040c761a56a23aacbdceb99c8f91446bb63bc"
+  },
+  "assets/pages/sst-merchant-platform/page-09.jpg": {
+    "size": 172587,
+    "git_sha": "675d05194b131a92f95e6c9dcbf3209f23b22adf"
+  },
+  "assets/pages/sst-merchant-platform/page-10.jpg": {
+    "size": 200356,
+    "git_sha": "794e5d5db2b3bb857f357db7efc5f86f99e4870b"
+  },
+  "assets/pages/sst-merchant-platform/page-11.jpg": {
+    "size": 304107,
+    "git_sha": "12957432f7db87b042a5ea5f82237371828b631c"
+  },
+  "assets/pages/sst-merchant-platform/page-12.jpg": {
+    "size": 200179,
+    "git_sha": "d31dd6ae0951a7daf4e676473c098d2393ef942b"
+  },
+  "assets/pages/sst-merchant-platform/page-13.jpg": {
+    "size": 250931,
+    "git_sha": "df890d92341bc858171efdd5b8b56886f44ded27"
+  },
+  "assets/pages/sst-merchant-platform/page-14.jpg": {
+    "size": 94922,
+    "git_sha": "1b7330e560cc41179bb7ea9993bf300c16a6a0eb"
+  },
+  "assets/pages/visual-collection/page-01.jpg": {
+    "size": 162434,
+    "git_sha": "30e0d47a8c6ef7be2c511f6ed904a4c0b47cecb6"
+  },
+  "assets/pages/visual-collection/page-02.jpg": {
+    "size": 211431,
+    "git_sha": "6167f331bd268e99f5570c180e8062e36c828c98"
+  },
+  "assets/pages/visual-collection/page-03.jpg": {
+    "size": 302463,
+    "git_sha": "928e7b0f87f2eb831f5c6918f0f601c51375fbb6"
+  },
+  "assets/pages/visual-collection/page-04.jpg": {
+    "size": 257242,
+    "git_sha": "37f81d6911bce2c26b656094a9933ec4e5da133e"
+  },
+  "assets/pages/visual-collection/page-05.jpg": {
+    "size": 216789,
+    "git_sha": "5658344141ed3d4966d43c4e2d02840eeef1179f"
+  },
+  "assets/pages/visual-collection/page-06.jpg": {
+    "size": 230385,
+    "git_sha": "a3b2c5909e6704bf759c3ef4876d4b41444e3018"
+  },
+  "assets/pages/visual-collection/page-07.jpg": {
+    "size": 262544,
+    "git_sha": "ae5b415c2b5514a9e758acf8bc62420048605f6f"
+  },
+  "assets/pages/visual-collection/page-08.jpg": {
+    "size": 386840,
+    "git_sha": "cd7a75b075db6a456c3186045d42c5c0efa40c83"
+  },
+  "assets/tang-long-portrait.jpg": {
+    "size": 261759,
+    "git_sha": "659734b6d54c5272f2ae7381b15cf0bfbbc06e63"
+  },
+  "assets/tang-long-resume.pdf": {
+    "size": 980339,
+    "git_sha": "7b11e55377c70c2ea96963ab708f92cb981e335e"
+  },
+  "assets/wechat-qr.png": {
+    "size": 76660,
+    "git_sha": "1c05b8493f5427fcc61376ed1ca65a81f0cd51b5"
+  }
+}

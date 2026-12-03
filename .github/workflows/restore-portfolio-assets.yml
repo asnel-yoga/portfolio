@@ -1,0 +1,54 @@
+name: Restore portfolio assets
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/restore-portfolio-assets.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Restore and verify originals
+        shell: python
+        run: |
+          import hashlib, json, pathlib, tarfile, tempfile
+          manifest = json.loads(pathlib.Path('.portfolio-import-manifest.json').read_text())
+          with tempfile.TemporaryDirectory() as tmp:
+              archive = pathlib.Path(tmp) / 'portfolio-assets.tar.gz'
+              digest = hashlib.sha256()
+              with archive.open('wb') as out:
+                  for i in range(6):
+                      data = pathlib.Path(f'portfolio-assets-upload-{i:03d}.part').read_bytes()
+                      digest.update(data)
+                      out.write(data)
+              if digest.hexdigest() != 'ae76456e40263b61c6abc6aa45d6f9492bcc1e0771c66bc4c5c30b99b032ce21':
+                  raise ValueError('Archive checksum mismatch')
+              with tarfile.open(archive, 'r:gz') as tar:
+                  members = tar.getmembers()
+                  if len(members) != len(manifest) or {m.name for m in members} != set(manifest):
+                      raise ValueError('Unexpected archive entries')
+                  for m in members:
+                      path = pathlib.PurePosixPath(m.name)
+                      if not m.isfile() or path.parts[0] != 'assets' or '..' in path.parts:
+                          raise ValueError(f'Unexpected archive entry: {m.name}')
+                      data = tar.extractfile(m).read()
+                      expected = manifest[m.name]
+                      blob = hashlib.sha1(b'blob ' + str(len(data)).encode() + bytes(1) + data).hexdigest()
+                      if len(data) != expected['size'] or blob != expected['git_sha']:
+                          raise ValueError(f'Asset verification failed: {m.name}')
+                      target = pathlib.Path(m.name)
+                      target.parent.mkdir(parents=True, exist_ok=True)
+                      target.write_bytes(data)
+          print(f'Verified {len(manifest)} files')
+      - name: Commit verified assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- assets
+          git rm -- .portfolio-import-manifest.json portfolio-assets-upload-{000,001,002,003,004,005}.part
+          git commit -m "Restore original portfolio images and PDFs"
+          git push origin HEAD:main
