@@ -12,11 +12,15 @@ mobileNav.querySelectorAll('a').forEach(link => link.addEventListener('click', (
   mobileNav.hidden = true;
 }));
 
-// A small spring-and-damper model makes the tethered balloon react to pointer impacts.
+// Steer the tether with a gentle spring; contact adds a brief impulse to the same motion.
 const balloonScene = document.querySelector('[data-balloon-scene]');
+const balloonStage = balloonScene.querySelector('.balloon-stage');
 const balloon = document.querySelector('.balloon-wrap');
+const balloonImage = balloon.querySelector('img');
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const motion = { x: 0, y: 0, vx: 0, vy: 0, angle: 0, angularVelocity: 0, squash: 0, impactX: 0, impactY: 0, impactAngle: 0 };
+const drift = { x: 0, y: 0, angle: 0 };
+let drag = null;
 let previousPointer = null;
 let previousPointInside = false;
 let lastImpactAt = 0;
@@ -28,10 +32,10 @@ function animateBalloon(timestamp) {
   const delta = Math.min(0.032, Math.max(0.001, (timestamp - (motion.lastFrame || timestamp)) / 1000));
   motion.lastFrame = timestamp;
   const reduced = prefersReducedMotion.matches;
-  const spring = reduced ? 90 : 19;
-  const damping = reduced ? 17 : 6.7;
-  const rotationSpring = reduced ? 95 : 14;
-  const rotationDamping = reduced ? 18 : 6.5;
+  const spring = reduced ? 90 : 31;
+  const damping = reduced ? 17 : 9.5;
+  const rotationSpring = reduced ? 95 : 24;
+  const rotationDamping = reduced ? 18 : 8.4;
   const impactBlend = 1 - Math.exp(-13 * delta);
 
   // Spread a collision over several frames; the balloon never jumps on contact.
@@ -42,15 +46,15 @@ function animateBalloon(timestamp) {
   motion.impactY *= 1 - impactBlend;
   motion.impactAngle *= 1 - impactBlend;
 
-  motion.vx += (-spring * motion.x - damping * motion.vx) * delta;
-  motion.vy += (-spring * motion.y - damping * motion.vy) * delta;
-  motion.angularVelocity += (-rotationSpring * motion.angle - rotationDamping * motion.angularVelocity) * delta;
-  motion.vx = clamp(motion.vx, -185, 185);
+  motion.vx += (spring * (drift.x - motion.x) - damping * motion.vx) * delta;
+  motion.vy += (spring * (drift.y - motion.y) - damping * motion.vy) * delta;
+  motion.angularVelocity += (rotationSpring * (drift.angle - motion.angle) - rotationDamping * motion.angularVelocity) * delta;
+  motion.vx = clamp(motion.vx, -330, 330);
   motion.vy = clamp(motion.vy, -140, 140);
   motion.angularVelocity = clamp(motion.angularVelocity, -42, 42);
-  motion.x = clamp(motion.x + motion.vx * delta, -34, 34);
+  motion.x = clamp(motion.x + motion.vx * delta, -110, 110);
   motion.y = clamp(motion.y + motion.vy * delta, -25, 25);
-  motion.angle = clamp(motion.angle + motion.angularVelocity * delta, -4.8, 4.8);
+  motion.angle = clamp(motion.angle + motion.angularVelocity * delta, -6, 6);
   motion.squash *= Math.exp(-(reduced ? 18 : 8) * delta);
 
   balloon.style.setProperty('--balloon-x', `${motion.x.toFixed(2)}px`);
@@ -59,18 +63,12 @@ function animateBalloon(timestamp) {
   balloon.style.setProperty('--balloon-sx', (1 - motion.squash).toFixed(4));
   balloon.style.setProperty('--balloon-sy', (1 + motion.squash * 0.5).toFixed(4));
 
-  const settled = Math.abs(motion.x) + Math.abs(motion.y) + Math.abs(motion.vx) + Math.abs(motion.vy)
-    + Math.abs(motion.angle) + Math.abs(motion.angularVelocity) + motion.squash
+  const settled = Math.abs(motion.x - drift.x) + Math.abs(motion.y - drift.y) + Math.abs(motion.vx) + Math.abs(motion.vy)
+    + Math.abs(motion.angle - drift.angle) + Math.abs(motion.angularVelocity) + motion.squash
     + Math.abs(motion.impactX) + Math.abs(motion.impactY) + Math.abs(motion.impactAngle) < 0.08;
   if (settled) {
-    motion.x = motion.y = motion.vx = motion.vy = motion.angle = motion.angularVelocity = motion.squash = 0;
-    motion.impactX = motion.impactY = motion.impactAngle = 0;
-    balloon.style.setProperty('--balloon-x', '0px');
-    balloon.style.setProperty('--balloon-y', '0px');
-    balloon.style.setProperty('--balloon-angle', '0deg');
-    balloon.style.setProperty('--balloon-sx', '1');
-    balloon.style.setProperty('--balloon-sy', '1');
     animationFrame = 0;
+    motion.lastFrame = 0;
     return;
   }
   animationFrame = requestAnimationFrame(animateBalloon);
@@ -78,6 +76,13 @@ function animateBalloon(timestamp) {
 
 function wakeBalloon() {
   if (!animationFrame) animationFrame = requestAnimationFrame(animateBalloon);
+}
+
+function steerBalloon(horizontal, vertical, width) {
+  drift.x = horizontal * Math.min(width * 0.09, 88);
+  drift.y = vertical * 9;
+  drift.angle = horizontal * 3.4;
+  wakeBalloon();
 }
 
 function bumpBalloon(point, direction, speed) {
@@ -90,11 +95,25 @@ function bumpBalloon(point, direction, speed) {
   motion.impactAngle = clamp(motion.impactAngle + torque * power * 31, -38, 38);
   motion.squash = Math.min(0.045, motion.squash + power * 0.025);
   wakeBalloon();
-
 }
 
-balloonScene.addEventListener('pointermove', event => {
-  const rect = balloon.getBoundingClientRect();
+balloonStage.addEventListener('pointermove', event => {
+  if (!event.isPrimary) return;
+  if (!prefersReducedMotion.matches) {
+    const stage = balloonStage.getBoundingClientRect();
+    if (event.pointerType === 'touch') {
+      if (drag?.id !== event.pointerId) return;
+      const horizontal = clamp((event.clientX - drag.x) / (stage.width * 0.24), -1, 1);
+      steerBalloon(horizontal, 0, stage.width);
+      return;
+    }
+    const horizontal = clamp(((event.clientX - stage.left) / stage.width - 0.5) * 2, -1, 1);
+    const vertical = clamp(((event.clientY - stage.top) / stage.height - 0.5) * 2, -1, 1);
+    steerBalloon(horizontal, vertical, stage.width);
+  }
+  if (event.pointerType === 'touch') return;
+
+  const rect = balloonImage.getBoundingClientRect();
   const normalized = {
     x: (event.clientX - (rect.left + rect.width * 0.5)) / (rect.width * 0.255),
     y: (event.clientY - (rect.top + rect.height * 0.5)) / (rect.height * 0.345),
@@ -133,45 +152,40 @@ balloonScene.addEventListener('pointermove', event => {
   previousPointInside = currentInside;
 });
 
-balloonScene.addEventListener('pointerleave', () => {
+function releaseBalloon() {
   previousPointer = null;
   previousPointInside = false;
+  if (drift.x || drift.y || drift.angle) steerBalloon(0, 0, 0);
+}
+
+balloonStage.addEventListener('pointerdown', event => {
+  if (!event.isPrimary || event.pointerType !== 'touch' || prefersReducedMotion.matches) return;
+  drag = { id: event.pointerId, x: event.clientX };
+  balloonStage.setPointerCapture(event.pointerId);
 });
 
-// Reveal the hero headline one character at a time while keeping one readable label.
+function endDrag(event) {
+  if (drag?.id !== event.pointerId) return;
+  drag = null;
+  releaseBalloon();
+}
+
+balloonStage.addEventListener('pointerup', endDrag);
+balloonStage.addEventListener('pointercancel', endDrag);
+balloonStage.addEventListener('lostpointercapture', endDrag);
+balloonStage.addEventListener('pointerleave', event => {
+  if (event.isPrimary && event.pointerType !== 'touch') releaseBalloon();
+});
+window.addEventListener('blur', releaseBalloon);
+prefersReducedMotion.addEventListener('change', releaseBalloon);
+
+// Trigger the cover and section entrances as they enter the viewport.
 if (!prefersReducedMotion.matches) {
-  const headline = document.querySelector('[data-letter-reveal]');
-  const fullText = headline.textContent.trim();
-  const fragment = document.createDocumentFragment();
-  let characterIndex = 0;
-
-  for (const part of fullText.split(/(\s+)/)) {
-    if (/^\s+$/.test(part)) {
-      fragment.append(document.createTextNode(part));
-      continue;
-    }
-    if (!part) continue;
-    const word = document.createElement('span');
-    word.className = 'reveal-word';
-    word.setAttribute('aria-hidden', 'true');
-    for (const character of Array.from(part)) {
-      const letter = document.createElement('span');
-      letter.className = 'reveal-char';
-      letter.style.setProperty('--char-index', characterIndex++);
-      letter.textContent = character;
-      word.append(letter);
-    }
-    fragment.append(word);
-  }
-
-  headline.setAttribute('aria-label', fullText);
-  headline.replaceChildren(fragment);
   document.documentElement.classList.add('has-motion');
 
   const hero = document.querySelector('.hero-centered');
   const revealHero = () => {
     hero.classList.add('is-visible');
-    headline.classList.add('is-visible');
   };
   if ('IntersectionObserver' in window) {
     const heroObserver = new IntersectionObserver(entries => {

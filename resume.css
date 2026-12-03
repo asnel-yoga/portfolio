@@ -1,0 +1,43 @@
+.resume-page .case-layout{max-width:1240px}
+.resume-page .case-article{padding-bottom:0}
+.resume-page .case-sidebar{padding-top:clamp(39px,5vw,77px)}
+.resume-intro{display:grid;grid-template-columns:minmax(0,1fr) clamp(116px,16vw,196px);gap:clamp(20px,5vw,64px);align-items:start}
+.resume-intro h1{margin-bottom:12px}
+.resume-intro .case-intro-top{margin-top:0;margin-bottom:16px}
+.resume-intro .case-description{margin:0 0 12px}
+.resume-role{margin:0 0 16px;font-size:clamp(14px,1.6vw,20px);line-height:1.65}
+.resume-portrait{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 34%;border-radius:var(--card-radius)}
+.resume-links{display:flex;gap:24px}
+.resume-links a{display:inline-flex;align-items:center;gap:7px;min-height:44px;font-size:13px;color:var(--case-muted)}
+.resume-links a:hover,.resume-page .case-footer a:hover{color:var(--ink)}
+.resume-section.case-chapter{padding-top:0;margin-top:clamp(52px,7vw,96px);border-top:1px solid var(--line)}
+.resume-section>h2{padding-top:24px;margin-bottom:24px}
+.resume-records{list-style:none;margin:0;padding:0}
+.resume-record{display:grid;grid-template-columns:8.7rem minmax(0,1fr);gap:8px 24px;padding:21px 0;border-bottom:1px solid var(--line)}
+.resume-record:first-child{padding-top:0}
+.resume-record:last-child{padding-bottom:0;border-bottom:0}
+.resume-date{margin:2px 0 0;color:var(--case-muted);font-size:12px;line-height:1.65;font-variant-numeric:tabular-nums}
+.resume-record h3{margin:0 0 4px;font-size:clamp(16px,1.6vw,20px);font-weight:550;line-height:1.4}
+.resume-record-role{margin:0;color:var(--case-muted);font-size:13px;line-height:1.6}
+.resume-bullets{padding-left:1.2em;margin:12px 0 0;max-width:68ch;color:var(--case-muted);font-size:14px;line-height:1.85}
+.resume-bullets li+li{margin-top:6px}
+.resume-bullets strong{color:var(--ink);font-weight:550}
+.resume-page .case-footer{margin-top:clamp(52px,7vw,96px)}
+@media(max-width:820px){
+  .resume-page{--case-header:56px}
+  .resume-page .case-header{display:flex;gap:12px}
+  .resume-page .case-switcher{height:auto}
+  .resume-page .case-switcher a{min-height:var(--case-header)}
+  .resume-page .case-sidebar{padding-top:0}
+  .resume-page .case-outline a{min-height:44px}
+  .resume-page .case-intro,.resume-page .case-chapter{scroll-margin-top:calc(var(--case-header) + 54px)}
+}
+@media(max-width:540px){
+  .resume-intro{grid-template-columns:minmax(0,1fr) minmax(82px,25%);gap:12px}
+  .resume-page .case-description,.resume-links{grid-column:1/-1}
+  .resume-intro>div{display:contents}
+  .resume-intro .case-intro-top,.resume-intro h1,.resume-role{grid-column:1;margin:0}
+  .resume-portrait{grid-column:2;grid-row:1/4}
+  .resume-intro .case-description{margin:4px 0 0}
+  .resume-record{grid-template-columns:minmax(0,1fr);padding:18px 0}
+}
