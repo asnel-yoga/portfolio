@@ -125,10 +125,12 @@ if (selectedCase) {
     button.setAttribute('aria-label', `放大查看：${selectedCase.pageTitles[page - 1]}`);
     button.setAttribute('aria-haspopup', 'dialog');
     const image = createElement('img');
-    image.src = `assets/pages/${caseId}/page-${String(page).padStart(2, '0')}.jpg`;
+    image.src = portrait
+      ? 'assets/pages/visual-collection/page-08-hd.webp'
+      : `assets/pages/${caseId}/page-${String(page).padStart(2, '0')}.jpg`;
     image.alt = `${selectedCase.short} · ${selectedCase.pageTitles[page - 1]}（${page}/${selectedCase.pageTitles.length}）`;
-    image.width = portrait ? 1168 : 2200;
-    image.height = portrait ? 2200 : 1238;
+    image.width = portrait ? 3200 : 2200;
+    image.height = portrait ? 6028 : 1238;
     image.decoding = 'async';
     if (page === 1) image.fetchPriority = 'high';
     else image.loading = 'lazy';
