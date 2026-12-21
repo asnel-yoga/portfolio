@@ -1,4 +1,9 @@
-const menuButton = document.querySelector('.menu-toggle');
+
+
+// Ensure anchor-loaded pages keep the profile timeline visible.
+window.setTimeout(() => {
+  document.querySelectorAll('.project-card, .about-contact, .experience-block').forEach(element => element.classList.add('is-visible'));
+}, 1200);const menuButton = document.querySelector('.menu-toggle');
 const mobileNav = document.querySelector('#mobile-nav');
 menuButton.addEventListener('click', () => {
   const expanded = menuButton.getAttribute('aria-expanded') === 'true';
