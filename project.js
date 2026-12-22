@@ -26,6 +26,7 @@ const cases = {
   'sst-merchant-platform': {
     number: '03', short: '商家经营平台', title: '团购商家经营平台升级', category: 'B 端平台 · 设计系统', pdf: 'assets/03-sst-merchant-platform.pdf', cover: 'assets/covers/03-sst-merchant-platform.jpg',
     description: '让复杂经营，回到清晰决策。围绕 SST 智品推的平台升级，把视觉风格、信息聚焦和双端体验组织成一套可延续的设计体系。',
+    video: { src: 'sst-promo.mp4', title: 'SST 智品推宣传片', duration: '01:34' },
     facts: [['业务场景', 'SST 智品推 · 商家经营'], ['设计重点', '视觉体系 / 信息聚焦 / 双端体验'], ['项目成果', '体验满意度 4.2 · 活跃用户 +16.5%']],
     pageTitles: ['项目概览', '业务升级与平台重构', '项目节奏与设计工作', '视觉焕新与设计策略', '核心页面风格重构', '视觉关键词与方向', '核心页面视觉升级', '图标与平台调性', '投放决策信息聚焦', '信息过载与决策效率', '双端设计方案', 'AI 辅助组件库沉淀', '移动端适配', '项目数据结果'],
     chapters: [
@@ -58,7 +59,7 @@ function createElement(tag, className, text) {
 }
 
 const caseId = new URLSearchParams(window.location.search).get('case');
-const selectedCase = Object.hasOwn(cases, caseId) ? cases[caseId] : null;
+const selectedCase = Object.prototype.hasOwnProperty.call(cases, caseId) ? cases[caseId] : null;
 const caseIds = Object.keys(cases);
 const switcher = document.querySelector('#case-switcher');
 for (const id of caseIds) {
@@ -100,7 +101,8 @@ artworkDialog.addEventListener('close', () => {
 });
 
 if (selectedCase) {
-  document.querySelector('#case-layout').hidden = false;
+  const caseLayout = document.querySelector('#case-layout');
+  caseLayout.hidden = false;
   document.title = `${selectedCase.title} — 唐龙`;
   document.querySelector('#case-short-title').textContent = selectedCase.short;
   document.querySelector('#case-number').textContent = `${selectedCase.number} / 04`;
@@ -117,18 +119,64 @@ if (selectedCase) {
     item.append(createElement('dt', '', label), createElement('dd', '', value));
     document.querySelector('#case-facts').append(item);
   }
+  if (selectedCase.video) {
+    const videoEntry = createElement('section', 'case-video-entry');
+    videoEntry.setAttribute('aria-labelledby', 'case-video-title');
+    const videoButton = createElement('button', 'case-video-trigger');
+    videoButton.type = 'button';
+    videoButton.setAttribute('aria-expanded', 'false');
+    const playIcon = createElement('span', 'case-video-play', '▶');
+    playIcon.setAttribute('aria-hidden', 'true');
+    const copy = createElement('span', 'case-video-copy');
+    copy.id = 'case-video-title';
+    copy.append(createElement('strong', '', selectedCase.video.title), createElement('small', '', '项目宣传片 · 点击观看'));
+    const duration = createElement('span', 'case-video-duration', selectedCase.video.duration);
+    videoButton.append(playIcon, copy, duration);
+    const videoPanel = createElement('div', 'case-video-panel');
+    videoPanel.hidden = true;
+    const video = createElement('video', 'case-video');
+    video.controls = true;
+    video.playsInline = true;
+    video.preload = 'metadata';
+    video.poster = selectedCase.cover;
+    video.setAttribute('aria-label', selectedCase.video.title);
+    const source = document.createElement('source');
+    source.src = selectedCase.video.src;
+    source.type = 'video/mp4';
+    video.append(source);
+    const videoFallback = createElement('p', 'case-video-fallback');
+    videoFallback.hidden = true;
+    videoFallback.append(document.createTextNode('视频暂时无法加载，'), createElement('a', '', '直接打开视频文件'));
+    videoFallback.querySelector('a').href = selectedCase.video.src;
+    videoFallback.querySelector('a').target = '_blank';
+    videoFallback.querySelector('a').rel = 'noopener';
+    video.addEventListener('error', () => { videoFallback.hidden = false; });
+    videoPanel.append(video, videoFallback);
+    videoButton.addEventListener('click', () => {
+      const expanded = videoButton.getAttribute('aria-expanded') === 'true';
+      videoButton.setAttribute('aria-expanded', String(!expanded));
+      videoPanel.hidden = expanded;
+      videoEntry.classList.toggle('is-open', !expanded);
+      if (expanded) video.pause();
+      else { video.load(); video.play().catch(() => {}); }
+    });
+    videoEntry.append(videoButton, videoPanel);
+    document.querySelector('#case-facts').after(videoEntry);
+  }
   function createArtwork(page) {
     const portrait = caseId === 'visual-collection' && page === 8;
     const sheet = createElement('figure', `case-sheet${portrait ? ' is-portrait' : ''}`);
     const button = createElement('button', 'artwork-open');
     button.type = 'button';
-    button.setAttribute('aria-label', `放大查看：${selectedCase.pageTitles[page - 1]}`);
+    const title = selectedCase.pageTitles[page - 1];
+    const openLabel = `放大查看：${title}`;
+    button.setAttribute('aria-label', openLabel);
     button.setAttribute('aria-haspopup', 'dialog');
     const image = createElement('img');
-    image.src = portrait
+    const source = portrait
       ? 'assets/pages/visual-collection/page-08-hd.webp'
       : `assets/pages/${caseId}/page-${String(page).padStart(2, '0')}.jpg`;
-    image.alt = `${selectedCase.short} · ${selectedCase.pageTitles[page - 1]}（${page}/${selectedCase.pageTitles.length}）`;
+    image.alt = `${selectedCase.short} · ${title}（${page}/${selectedCase.pageTitles.length}）`;
     image.width = portrait ? 3200 : 2200;
     image.height = portrait ? 6028 : 1238;
     image.decoding = 'async';
@@ -136,9 +184,43 @@ if (selectedCase) {
     else image.loading = 'lazy';
     const hint = createElement('span', 'artwork-hint', '放大查看 ↗');
     hint.setAttribute('aria-hidden', 'true');
-    button.append(image, hint);
-    button.addEventListener('click', () => openArtwork(image, button));
+    const fallback = createElement('span', 'artwork-retry');
+    fallback.hidden = true;
+    fallback.setAttribute('aria-hidden', 'true');
+    let retried = false;
+    let failed = false;
+    function retry() {
+      failed = false;
+      fallback.textContent = '正在重新加载图片…';
+      button.setAttribute('aria-label', `正在重新加载：${title}`);
+      button.removeAttribute('aria-haspopup');
+      image.loading = 'eager';
+      image.src = `${source}?retry=${Date.now()}`;
+    }
+    image.addEventListener('error', () => {
+      fallback.hidden = false;
+      if (!retried) {
+        retried = true;
+        retry();
+        return;
+      }
+      failed = true;
+      fallback.textContent = '图片加载失败，点此重试';
+      button.setAttribute('aria-label', `重新加载图片：${title}`);
+      button.removeAttribute('aria-haspopup');
+    });
+    image.addEventListener('load', () => {
+      fallback.hidden = true;
+      button.setAttribute('aria-label', openLabel);
+      button.setAttribute('aria-haspopup', 'dialog');
+    });
+    button.append(image, hint, fallback);
+    button.addEventListener('click', () => {
+      if (failed) retry();
+      else if (image.naturalWidth) openArtwork(image, button);
+    });
     sheet.append(button);
+    image.src = source;
     return sheet;
   }
   document.querySelector('#case-cover').append(createArtwork(1));
@@ -184,11 +266,45 @@ if (selectedCase) {
   let scrollFrame = 0;
   const progress = document.querySelector('.case-progress');
   const progressFill = document.querySelector('#case-progress-fill');
+  const header = document.querySelector('.case-header');
+  const sidebar = document.querySelector('#case-sidebar');
+  const outlineToggle = document.querySelector('#case-outline-toggle');
+  const outlineToggleText = outlineToggle.querySelector('span');
+  const compactLayout = window.matchMedia('(max-width:820px)');
+  function readingEdge() {
+    return header.getBoundingClientRect().height + (compactLayout.matches ? sidebar.offsetHeight : 0);
+  }
+  function alignActiveOutlineLink() {
+    const link = outlineLinks[activeSection];
+    const desiredScroll = link.offsetLeft - (outline.clientWidth - link.offsetWidth) / 2;
+    outline.scrollTo({ left: desiredScroll, behavior: 'instant' });
+  }
+  outlineToggle.hidden = false;
+  outlineToggle.addEventListener('click', () => {
+    const expanded = outlineToggle.getAttribute('aria-expanded') === 'true';
+    const edge = readingEdge();
+    // Keep the same part of the current artwork visible when its width changes.
+    const anchor = [...caseLayout.querySelectorAll('.case-intro-top, #case-title, .case-description, .case-facts, .case-cover, .case-intro-bottom, .case-chapter-heading, .case-sheet, .case-next, .case-footer')]
+      .find((element) => {
+        const rect = element.getBoundingClientRect();
+        return rect.bottom > edge && rect.top < window.innerHeight;
+      });
+    const before = anchor?.getBoundingClientRect();
+    caseLayout.classList.toggle('is-outline-collapsed', expanded);
+    outlineToggle.setAttribute('aria-expanded', String(!expanded));
+    outlineToggleText.textContent = expanded ? '展开目录' : '收起目录';
+    if (before && window.scrollY > 0) {
+      const after = anchor.getBoundingClientRect();
+      const position = compactLayout.matches ? 0 : Math.min(before.height, Math.max(0, edge - before.top));
+      const scaledPosition = before.height > 0 ? position * after.height / before.height : position;
+      window.scrollBy({ top: after.top + scaledPosition - before.top - position, behavior: 'instant' });
+    }
+    if (!expanded && compactLayout.matches) alignActiveOutlineLink();
+    queuePositionUpdate();
+  });
   function updateReadingPosition() {
     scrollFrame = 0;
-    const header = document.querySelector('.case-header');
-    const compact = window.matchMedia('(max-width:820px)').matches;
-    const offset = header.getBoundingClientRect().height + (compact ? 70 : 35);
+    const offset = readingEdge() + (compactLayout.matches ? 24 : 35);
     let current = 0;
     sections.forEach((section, index) => {
       if (section.getBoundingClientRect().top <= offset) current = index;
@@ -197,11 +313,7 @@ if (selectedCase) {
       outlineLinks[activeSection].removeAttribute('aria-current');
       outlineLinks[current].setAttribute('aria-current', 'location');
       activeSection = current;
-      if (compact) {
-        const link = outlineLinks[current];
-        const desiredScroll = link.offsetLeft - (outline.clientWidth - link.offsetWidth) / 2;
-        outline.scrollTo({ left: desiredScroll, behavior: 'auto' });
-      }
+      if (compactLayout.matches && sidebar.offsetHeight) alignActiveOutlineLink();
     }
     const start = sections[0].getBoundingClientRect().top + window.scrollY;
     const end = document.querySelector('#case-next').getBoundingClientRect().top + window.scrollY;
@@ -225,4 +337,24 @@ if (selectedCase) {
 } else {
   document.title = '未找到案例 — 唐龙';
   document.querySelector('#case-error').hidden = false;
+}
+
+// Reveal case chapters in reading order so long image pages do not arrive as one heavy block.
+const caseMotionPreference = window.matchMedia('(prefers-reduced-motion: no-preference)');
+if (selectedCase && caseMotionPreference.matches && 'IntersectionObserver' in window) {
+  document.documentElement.classList.add('case-motion');
+  const caseRevealTargets = document.querySelectorAll('.case-chapter-heading, .case-sheet, .case-next');
+  caseRevealTargets.forEach((element, index) => {
+    element.style.setProperty('--case-reveal-delay', `${Math.min(index % 4, 3) * 55}ms`);
+  });
+  const caseObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      caseObserver.unobserve(entry.target);
+    });
+  }, { rootMargin: '0px 0px -12% 0px', threshold: 0.06 });
+  caseRevealTargets.forEach((element) => caseObserver.observe(element));
+} else {
+  document.querySelectorAll('.case-chapter-heading, .case-sheet, .case-next').forEach((element) => element.classList.add('is-visible'));
 }
