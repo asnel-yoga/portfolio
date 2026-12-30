@@ -1,0 +1,45 @@
+name: Prepare high-resolution portfolio
+on:
+  push:
+    branches: [portfolio-hd-1230]
+    paths: ['.github/workflows/import-hd.yml']
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Load the staged release and its original main branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          echo "::add-mask::$auth"
+          if [ "${#GITHUB_SHA}" -eq 64 ]; then git init --object-format=sha256 .; else git init .; fi
+          git config --local http."$GITHUB_SERVER_URL/".extraheader "AUTHORIZATION: basic $auth"
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git fetch --no-tags --depth=1 origin refs/heads/main:refs/remotes/origin/main
+          test "$(git rev-parse origin/main)" = 4d852d70a8b2758e96601400c893aa5e5d344d4e851358ab772295afdb517d47
+          git checkout --detach origin/main
+          asset=$(gh api "repos/$GITHUB_REPOSITORY/releases" --jq '.[] | select(.draft and .name == "Portfolio HD import 1de9728c") | .assets[] | select(.name == "portfolio-hd.tar.gz" and .size == 212376138) | .id')
+          [[ "$asset" =~ ^[0-9]+$ ]]
+          gh api -H "Accept: application/octet-stream" "repos/$GITHUB_REPOSITORY/releases/assets/$asset" > "$RUNNER_TEMP/release.tar.gz"
+          echo "1de9728c79de320d988b58f5c312032a83d670bb1ba9abadb22b8fbfb35f5b2c  $RUNNER_TEMP/release.tar.gz" | sha256sum -c -
+      - name: Check and unpack only the web pages and their artwork
+        run: |
+          test "$(tar -tzf "$RUNNER_TEMP/release.tar.gz" | wc -l)" -eq 109
+          tar --no-same-owner -xzf "$RUNNER_TEMP/release.tar.gz"
+          test "$(find assets/portfolio-1230 -name '*.webp' | wc -l)" -eq 47
+          test "$(find assets/portfolio-1230 -name '*.pdf' | wc -l)" -eq 4
+          node --check project.js
+          node --check app.js
+      - name: Create the clean release branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- index.html app.js project.html project.css project.js styles.css resume.html assets/portfolio-1230
+          test "$(git diff --cached --name-only | wc -l)" -eq 109
+          git commit -m "Publish updated portfolio with 47 high-resolution sheets and four original PDFs"
+          git push origin HEAD:refs/heads/portfolio-hd-ready
