@@ -1,9 +1,4 @@
-
-
-// Ensure anchor-loaded pages keep the profile timeline visible.
-window.setTimeout(() => {
-  document.querySelectorAll('.project-card, .about-contact, .experience-block').forEach(element => element.classList.add('is-visible'));
-}, 1200);const menuButton = document.querySelector('.menu-toggle');
+const menuButton = document.querySelector('.menu-toggle');
 const mobileNav = document.querySelector('#mobile-nav');
 menuButton.addEventListener('click', () => {
   const expanded = menuButton.getAttribute('aria-expanded') === 'true';
@@ -203,7 +198,10 @@ if (!prefersReducedMotion.matches) {
     revealHero();
   }
 
-  const sectionHeadings = document.querySelectorAll('.reveal-on-scroll');
+  const revealElements = document.querySelectorAll('.reveal-on-scroll, .project-card, .about-contact, .experience-block');
+  revealElements.forEach((element, index) => {
+    element.style.setProperty('--reveal-delay', `${(index % 4) * 70}ms`);
+  });
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
@@ -212,8 +210,54 @@ if (!prefersReducedMotion.matches) {
         observer.unobserve(entry.target);
       }
     }, { rootMargin: '0px 0px -10% 0px', threshold: 0.1 });
-    sectionHeadings.forEach(element => observer.observe(element));
+    revealElements.forEach(element => observer.observe(element));
   } else {
-    sectionHeadings.forEach(element => element.classList.add('is-visible'));
+    revealElements.forEach(element => element.classList.add('is-visible'));
   }
+
+  // Keep content available if a browser delays or skips an observer callback
+  // after loading a page at an anchor such as #about.
+  window.setTimeout(() => {
+    revealElements.forEach(element => element.classList.add('is-visible'));
+  }, 1200);
+}
+
+// Keep the navigation quiet while reading, then bring it back with the same soft easing as the page.
+const siteHeader = document.querySelector('.site-header');
+let scrollFrame = 0;
+let lastScrollY = window.scrollY;
+function updateScrollChrome() {
+  scrollFrame = 0;
+  const scrollable = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  const scrollY = window.scrollY;
+  const progress = Math.min(1, Math.max(0, scrollY / scrollable));
+  document.documentElement.style.setProperty('--scroll-progress', progress.toFixed(4));
+  siteHeader.classList.toggle('is-scrolled', scrollY > 24);
+  const menuOpen = menuButton.getAttribute('aria-expanded') === 'true';
+  if (scrollY < 80 || menuOpen) siteHeader.classList.remove('is-hidden');
+  else if (scrollY - lastScrollY > 5) siteHeader.classList.add('is-hidden');
+  else if (lastScrollY - scrollY > 5) siteHeader.classList.remove('is-hidden');
+  lastScrollY = scrollY;
+}
+function queueScrollChrome() {
+  if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScrollChrome);
+}
+window.addEventListener('scroll', queueScrollChrome, { passive: true });
+window.addEventListener('resize', queueScrollChrome, { passive: true });
+window.addEventListener('pageshow', queueScrollChrome);
+updateScrollChrome();
+
+// A restrained pointer sheen gives each project cover a responsive surface without adding weight.
+if (!prefersReducedMotion.matches) {
+  document.querySelectorAll('.project-visual').forEach((visual) => {
+    visual.addEventListener('pointermove', (event) => {
+      const rect = visual.getBoundingClientRect();
+      visual.style.setProperty('--pointer-x', `${((event.clientX - rect.left) / rect.width) * 100}%`);
+      visual.style.setProperty('--pointer-y', `${((event.clientY - rect.top) / rect.height) * 100}%`);
+    }, { passive: true });
+    visual.addEventListener('pointerleave', () => {
+      visual.style.removeProperty('--pointer-x');
+      visual.style.removeProperty('--pointer-y');
+    }, { passive: true });
+  });
 }

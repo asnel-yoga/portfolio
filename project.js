@@ -1,52 +1,54 @@
 const cases = {
   'group-buy-detail': {
-    number: '01', short: '团购商详', title: '团购商详营销感知效率提升', category: '本地生活 · 交易体验', pdf: 'assets/01-group-buy-detail.pdf', cover: 'assets/covers/01-group-buy-detail.jpg',
-    description: '让优惠更容易被看见，也更容易被理解。围绕团购详情页的营销表达，重新梳理优惠信息、视觉层级与下单引导。',
-    facts: [['业务场景', '快手 · 生活服务'], ['设计重点', '信息架构 / 营销表达 / 交易路径'], ['项目成果', '商详支付 GMV +2.35%']],
-    pageTitles: ['项目概览', '优惠感知的核心问题', '线上问题与下单决策', '营销信息架构', '腰封信息分层', '优惠信息的视觉分层', '腰封视觉规范', '不同优惠力度的视觉表达', '多触点下单引导', '数据结果'],
+    number: '01', short: '团购交易', title: '团购交易链路优惠感知升级', category: '本地生活 · 交易体验', pdf: 'assets/portfolio-1230/group-buy-detail/group-buy-detail.pdf', cover: 'assets/portfolio-1230/group-buy-detail/cover.jpg',
+    description: '从门店页到商品详情页，再到提交订单，让用户在每一步都能看清优惠和实付价格。',
+    facts: [['业务场景', '快手 · 本地生活团购'], ['设计重点', '门店货架 / 商详 / 提单'], ['项目成果', '大盘 GMV +2.35%']],
+    pageTitles: ['团购交易链路优惠感知升级', '优惠策略与转化问题', '下单链路拆解', '设计策略', '门店页优惠关联', '商品货架营销信息', '商详问题拆解', '重组信息层级', '优惠信息与购买决策', '优惠样式定义', '营销配置', '提单页优惠提示', '交易转化结果'],
     chapters: [
-      { title: '问题与机会', text: '用户对优惠力度的感知不足。先从当前页面与下单链路出发，定位信息表达和决策引导中的问题。', start: 2, end: 3 },
-      { title: '重构信息架构', text: '对齐业务目标与设计目标，围绕营销信息的关注度和下单转化，建立更清晰的信息层级。', start: 4, end: 4 },
-      { title: '让价格优势被看见', text: '从腰封定义、优惠分层到视觉规范，建立适应不同优惠力度的表达方式，并把引导延伸至下单触点。', start: 5, end: 9 },
-      { title: '结果与验证', text: '作品集记录了改版后的商详下单 CTR、提单页支付与商详支付 GMV 变化。', start: 10, end: 10 },
+      { title: '优惠为什么没带来更多下单？', text: '平台调整了优惠券发放策略，但下单转化没有明显提升。沿着购买路径，逐步排查用户在哪一步看不到优惠。', start: 2, end: 4 },
+      { title: '门店页的优惠与商品货架', text: '把领券信息与用户看过的商品关联起来，在货架上展示每款商品能享受的优惠。', start: 5, end: 6 },
+      { title: '商详页的价格与优惠层级', text: '调整价格、补贴和限量信息的阅读顺序，为不同优惠力度设计对应样式，并接入线上配置。', start: 7, end: 11 },
+      { title: '提交订单前的优惠提示', text: '在提单页展示优惠金额、使用条件和剩余时间，方便用户确认最终价格。', start: 12, end: 12 },
+      { title: '交易转化结果', text: '进入商详后的下单 CTR 提升 1.12%，提单页支付转化提升 0.68%，大盘 GMV 提升 2.35%。', start: 13, end: 13 },
     ],
   },
   'fentiao-managed-ads': {
-    number: '02', short: '粉条托管投放', title: '粉条托管投放形态 0–1', category: '商业化 · 投放体验', pdf: 'assets/02-fentiao-managed-ads.pdf', cover: 'assets/covers/02-fentiao-managed-ads.jpg',
-    description: '从第一次投放，到持续复购。围绕「好上手、投放感知、用户粘性」，构建更容易理解、操作与持续使用的托管投放体验。',
-    facts: [['业务场景', '快手 · 商业化'], ['设计重点', '新手引导 / 操作流程 / 复购体验'], ['项目成果', '持续投一周留存率 61%']],
-    pageTitles: ['项目概览', '需求背景与设计策略', '投放能力与页面重构', '新用户切换引导', '功能介绍与学习教育', '投放流程与操作引导', '视觉负荷与核心操作', '投放前中后的信任感', '复购激励与新形态', '持续投放留存结果'],
+    number: '02', short: '粉条托管投放', title: '快手粉条托管投放形态', category: '商业化 · 投放体验', pdf: 'assets/portfolio-1230/fentiao-managed-ads/fentiao-managed-ads.pdf', cover: 'assets/portfolio-1230/fentiao-managed-ads/cover.jpg',
+    description: '简化中小商家的首次投放设置，通过效果反馈和投放保障，让商家更放心地持续投放。',
+    facts: [['业务场景', '快手粉条 · 中小商家'], ['设计重点', '首次引导 / 投放反馈 / 复购'], ['项目成果', '持续投一周留存 61% · 双周留存 48%']],
+    pageTitles: ['快手粉条托管投放形态', '托管投放需求', '投放界面现状', '持续投切换引导', '首次学习引导', '减少下单干扰', '聚焦核心操作', '投放安全保障', '复购激励与发明专利', '持续投与灵活投留存对比'],
     chapters: [
-      { title: '背景与投放能力', text: '以托管投放能力为基础，拆解业务目标和设计策略，并重新组织页面信息。', start: 2, end: 3 },
-      { title: '降低首次使用门槛', text: '通过切换引导、利益点提示与功能教育，让新用户理解托管投放的价值和使用方式。', start: 4, end: 5 },
-      { title: '聚焦核心操作', text: '沿用户投放动线梳理信息，减少干扰和视觉负担，让关键状态、投放配置与效果反馈更易识别。', start: 6, end: 7 },
-      { title: '建立信任与持续复购', text: '从投放前、投放中到投放后建立连贯的安全感，并以激励机制支持持续投放与复购。', start: 8, end: 10 },
+      { title: '商家的投放需求', text: '梳理多账号投放、预算管理和效果跟踪等需求，找出旧界面增加操作负担的地方。', start: 2, end: 3 },
+      { title: '第一次使用持续投', text: '在切换入口说明持续投的收益和使用方式，帮助新用户完成首次设置。', start: 4, end: 5 },
+      { title: '投放时关注哪些信息', text: '把当前需要确认的设置放在前面，减少无关信息对下单和查看效果的干扰。', start: 6, end: 7 },
+      { title: '投放保障与复购', text: '通过平台保障、投放状态反馈和复购活动，回应商家对持续消耗预算的顾虑。', start: 8, end: 9 },
+      { title: '持续投与灵活投的留存对比', text: '持续投的一周和双周留存率分别为 61% 和 48%，灵活投同期为 43% 和 26%。', start: 10, end: 10 },
     ],
   },
   'sst-merchant-platform': {
-    number: '03', short: '商家经营平台', title: '团购商家经营平台升级', category: 'B 端平台 · 设计系统', pdf: 'assets/03-sst-merchant-platform.pdf', cover: 'assets/covers/03-sst-merchant-platform.jpg',
-    description: '让复杂经营，回到清晰决策。围绕 SST 智品推的平台升级，把视觉风格、信息聚焦和双端体验组织成一套可延续的设计体系。',
+    number: '03', short: 'SST 智品推', title: 'AI 辅助设计产出 · SST 智品推平台改版', category: '广告投放 · AI 辅助设计', pdf: 'assets/portfolio-1230/sst-merchant-platform/sst-merchant-platform.pdf', cover: 'assets/portfolio-1230/sst-merchant-platform/cover.jpg',
+    description: '用 AI 探索核心页面方案，把人工校准后的视觉规范和组件复用于二级页面，14 天完成设计产出。',
     video: { src: 'sst-promo.mp4', title: 'SST 智品推宣传片', duration: '01:34' },
-    facts: [['业务场景', 'SST 智品推 · 商家经营'], ['设计重点', '视觉体系 / 信息聚焦 / 双端体验'], ['项目成果', '体验满意度 4.2 · 活跃用户 +16.5%']],
-    pageTitles: ['项目概览', '业务升级与平台重构', '项目节奏与设计工作', '视觉焕新与设计策略', '核心页面风格重构', '视觉关键词与方向', '核心页面视觉升级', '图标与平台调性', '投放决策信息聚焦', '信息过载与决策效率', '双端设计方案', 'AI 辅助组件库沉淀', '移动端适配', '项目数据结果'],
+    facts: [['业务场景', '本地生活商家 · 广告投放'], ['设计重点', '视觉焕新 / 信息聚焦 / AI 工作流'], ['项目成果', '满意度 4.2 · 活跃用户 +16.5%']],
+    pageTitles: ['SST 智品推平台改版', '页面概览', '平台重构背景', 'AI 辅助设计工作流', '关键设计动作', '核心页面重构', '视觉风格推导', 'AI 加速设计探索', '人工优化细节', '图标规范升级', '信息聚焦', '设计规范文档', '组件复用与二级页面', '团队设计资产', '上线数据'],
     chapters: [
-      { title: '业务背景与重构目标', text: '在平台升级的背景下，结合用户体验和业务诉求，明确设计工作的推进节奏与重构范围。', start: 2, end: 3 },
-      { title: '确定设计方向', text: '以视觉焕新、信息聚焦和可复用体系为方向，从核心页面到视觉关键词建立设计共识。', start: 4, end: 6 },
-      { title: '建立统一视觉体系', text: '用核心界面与图标规范统一平台调性，让业务组件与品牌表达协同工作。', start: 7, end: 8 },
-      { title: '让决策信息更聚焦', text: '将投放操作作为核心决策任务，梳理页面重点，减轻信息过载带来的阅读与判断负担。', start: 9, end: 10 },
-      { title: '双端协作与高效产出', text: '从双端设计方案到移动端适配，结合 AI 辅助和组件库沉淀，支持后续设计产出。', start: 11, end: 13 },
-      { title: '结果与持续迭代', text: '平台短期收益尚不显著，用户体验与平台经营仍在持续优化。作品集中记录了体验满意度和活跃用户的变化。', start: 14, end: 14 },
+      { title: '改版后的投放平台', text: '先看商家在桌面端和移动端使用的核心页面。', start: 2, end: 2 },
+      { title: '平台重构与设计节奏', text: '从商家的投放需求出发，安排视觉探索、方案判断和组件复用各阶段的工作。', start: 3, end: 5 },
+      { title: 'AI 探索与人工校准', text: '以核心页面为起点，用 AI 比较多种视觉方向，再逐项调整图表、图标和界面细节。', start: 6, end: 10 },
+      { title: '投放决策需要哪些信息', text: '重新组织密集的表单和数据，突出商家当前需要判断的内容。', start: 11, end: 11 },
+      { title: '从核心页面到组件复用', text: '把确认后的设计规则整理成文档和组件，让 AI 生成的二级页面沿用同一套规范。', start: 12, end: 14 },
+      { title: '上线后的变化', text: '用户体验满意度为 4.2 分，活跃用户数提升 16.5%。', start: 15, end: 15 },
     ],
   },
   'visual-collection': {
-    number: '04', short: '视觉设计合集', title: '视觉与运营设计合集', category: '大会视觉 · 数据可视化 · 营销活动', pdf: 'assets/04-visual-design-collection.pdf', cover: 'assets/covers/04-private-message-conference.jpg',
+    number: '04', short: '视觉设计合集', title: '视觉项目', category: '大会视觉 · 数据可视化 · 营销活动', pdf: 'assets/portfolio-1230/visual-collection/visual-collection.pdf', cover: 'assets/portfolio-1230/visual-collection/cover.jpg',
     description: '让视觉表达，发生在不同的业务现场。从商业大会到直播运营，再到营销活动，收录三组不同场景下的设计实践。',
     facts: [['项目组成', '商业私信大会 / 直播大屏 / 营销 H5'], ['设计方向', '品牌延展 / 数据表达 / 活动视觉'], ['阅读内容', '三个项目，完整展示']],
-    pageTitles: ['快手商业私信大会概览', '商业私信大会视觉方案', '大会视觉延展', '大会会场落地效果', '直播数据大屏视觉升级', '直播数据大屏界面', '直播数据大屏展示', '粉条营销 H5 活动与模块化产出'],
+    pageTitles: ['视觉项目展示', '快手商业私信大会概览', '商业私信大会视觉方案', '大会视觉延展', '大会会场落地效果', '直播数据大屏视觉升级', '直播数据大屏界面', '直播数据大屏展示', '粉条营销 H5 活动与模块化产出'],
     chapters: [
-      { title: '快手商业私信大会', text: '从大会的主视觉出发，延展宣传物料、现场屏幕与会场视觉，让线上传播和线下体验形成整体。', start: 2, end: 4 },
-      { title: '直播数据大屏视觉升级', text: '围绕直播运营场景组织数据阅读顺序，让关键指标、状态和内容信息在大屏中清楚呈现。', start: 5, end: 7 },
-      { title: '粉条营销 H5 活动', text: '针对不同营销主题组织活动视觉，用模块化搭建的方式适配页面内容，提高活动产出效率。', start: 8, end: 8 },
+      { title: '快手商业私信大会', text: '从大会的主视觉出发，延展宣传物料、现场屏幕与会场视觉，让线上传播和线下体验形成整体。', start: 2, end: 5 },
+      { title: '直播数据大屏视觉升级', text: '围绕直播运营场景组织数据阅读顺序，让关键指标、状态和内容信息在大屏中清楚呈现。', start: 6, end: 8 },
+      { title: '粉条营销 H5 活动', text: '针对不同营销主题组织活动视觉，用模块化搭建的方式适配页面内容，提高活动产出效率。', start: 9, end: 9 },
     ],
   },
 };
@@ -77,13 +79,17 @@ const artworkScroll = document.querySelector('#artwork-scroll');
 const zoomButton = document.querySelector('#artwork-zoom');
 let openedArtwork = null;
 function setZoom(zoomed) {
+  // On Retina displays, map each source pixel to one display pixel when zooming in.
+  const nativeWidth = artworkImage.naturalWidth / (window.devicePixelRatio || 1);
+  const useNativeWidth = zoomed && nativeWidth > artworkImage.clientWidth;
+  artworkImage.style.width = useNativeWidth ? `${nativeWidth}px` : '';
   artworkScroll.classList.toggle('is-zoomed', zoomed);
   zoomButton.setAttribute('aria-pressed', String(zoomed));
   zoomButton.textContent = zoomed ? '适应屏幕' : '查看原尺寸';
 }
 function openArtwork(image, button) {
   openedArtwork = button;
-  artworkImage.src = image.src;
+  artworkImage.src = image.currentSrc || image.src;
   artworkImage.alt = image.alt;
   document.querySelector('#artwork-caption').textContent = image.alt;
   setZoom(false);
@@ -137,7 +143,7 @@ if (selectedCase) {
     const video = createElement('video', 'case-video');
     video.controls = true;
     video.playsInline = true;
-    video.preload = 'metadata';
+    video.preload = 'none';
     video.poster = selectedCase.cover;
     video.setAttribute('aria-label', selectedCase.video.title);
     const source = document.createElement('source');
@@ -156,15 +162,16 @@ if (selectedCase) {
       const expanded = videoButton.getAttribute('aria-expanded') === 'true';
       videoButton.setAttribute('aria-expanded', String(!expanded));
       videoPanel.hidden = expanded;
+      copy.querySelector('small').textContent = expanded ? '点击观看' : '收起视频';
       videoEntry.classList.toggle('is-open', !expanded);
       if (expanded) video.pause();
-      else { video.load(); video.play().catch(() => {}); }
+      else { video.play().catch(() => {}); }
     });
     videoEntry.append(videoButton, videoPanel);
     document.querySelector('#case-facts').after(videoEntry);
   }
   function createArtwork(page) {
-    const portrait = caseId === 'visual-collection' && page === 8;
+    const portrait = caseId === 'visual-collection' && page === 9;
     const sheet = createElement('figure', `case-sheet${portrait ? ' is-portrait' : ''}`);
     const button = createElement('button', 'artwork-open');
     button.type = 'button';
@@ -173,12 +180,11 @@ if (selectedCase) {
     button.setAttribute('aria-label', openLabel);
     button.setAttribute('aria-haspopup', 'dialog');
     const image = createElement('img');
-    const source = portrait
-      ? 'assets/pages/visual-collection/page-08-hd.webp'
-      : `assets/pages/${caseId}/page-${String(page).padStart(2, '0')}.jpg`;
+    const path = `assets/portfolio-1230/${caseId}/page-${String(page).padStart(2, '0')}`;
+    const source = `${path}.webp`;
     image.alt = `${selectedCase.short} · ${title}（${page}/${selectedCase.pageTitles.length}）`;
-    image.width = portrait ? 3200 : 2200;
-    image.height = portrait ? 6028 : 1238;
+    image.width = portrait ? 2174 : 3200;
+    image.height = portrait ? 4096 : 1800;
     image.decoding = 'async';
     if (page === 1) image.fetchPriority = 'high';
     else image.loading = 'lazy';
@@ -187,21 +193,21 @@ if (selectedCase) {
     const fallback = createElement('span', 'artwork-retry');
     fallback.hidden = true;
     fallback.setAttribute('aria-hidden', 'true');
-    let retried = false;
+    let usingFallback = false;
     let failed = false;
-    function retry() {
+    function retry(useJpeg = false) {
+      usingFallback = useJpeg;
       failed = false;
       fallback.textContent = '正在重新加载图片…';
       button.setAttribute('aria-label', `正在重新加载：${title}`);
       button.removeAttribute('aria-haspopup');
       image.loading = 'eager';
-      image.src = `${source}?retry=${Date.now()}`;
+      image.src = useJpeg ? `${path}.jpg` : `${source}?retry=${Date.now()}`;
     }
     image.addEventListener('error', () => {
       fallback.hidden = false;
-      if (!retried) {
-        retried = true;
-        retry();
+      if (!usingFallback) {
+        retry(true);
         return;
       }
       failed = true;
@@ -220,6 +226,7 @@ if (selectedCase) {
       else if (image.naturalWidth) openArtwork(image, button);
     });
     sheet.append(button);
+    // Pinch zoom does not reliably reselect srcset candidates. Lazy-load the full sheet.
     image.src = source;
     return sheet;
   }

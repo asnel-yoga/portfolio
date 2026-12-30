@@ -9,18 +9,24 @@
 
 
 
-  <link rel="stylesheet" href="styles.css?v=9">
-  <link rel="stylesheet" href="project.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=11">
+  <link rel="stylesheet" href="project.css?v=1230-hd">
 </head>
 <body class="case-page">
   <a class="case-skip" href="#case-content">跳到项目内容</a>
   <header class="case-header">
-    <div class="case-breadcrumb"><a class="case-back" href="index.html#work">← 全部作品</a><span aria-hidden="true">/</span><span id="case-short-title">项目案例</span></div>
+    <div class="case-header-start">
+      <button class="case-outline-toggle" id="case-outline-toggle" type="button" aria-controls="case-sidebar" aria-expanded="true" hidden>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true" focusable="false"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="1.5"/><path d="M6 3v10"/></svg>
+        <span>收起目录</span>
+      </button>
+      <div class="case-breadcrumb"><a class="case-back" href="index.html#work">← 全部作品</a><span aria-hidden="true">/</span><span id="case-short-title">项目案例</span></div>
+    </div>
     <nav class="case-switcher" id="case-switcher" aria-label="切换作品"></nav>
   </header>
   <main id="case-content">
     <div id="case-layout" class="case-layout" hidden>
-      <aside class="case-sidebar" aria-label="案例阅读导航">
+      <aside class="case-sidebar" id="case-sidebar" aria-label="案例阅读导航">
         <a class="case-author" href="index.html"><b>TL<span>®</span></b><span>唐龙<br>产品体验设计师</span></a>
         <nav class="case-outline" id="case-outline" aria-label="本页目录"></nav>
         <div class="case-reading"><span id="case-position">项目概览</span><div class="case-progress" role="progressbar" aria-label="案例阅读进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="case-progress-fill"></i></div><a class="case-download" id="case-download" href="index.html#work" download>下载原始 PDF <span>↓</span></a></div>
@@ -43,6 +49,6 @@
     <noscript><p class="case-noscript">开启 JavaScript 即可阅读完整案例，或<a href="index.html#work">返回作品列表</a>。</p></noscript>
   </main>
   <dialog class="artwork-dialog" id="artwork-dialog" aria-label="作品细节大图"><div class="artwork-toolbar"><span id="artwork-caption">作品细节</span><button id="artwork-zoom" type="button" aria-pressed="false">查看原尺寸</button><button id="artwork-close" type="button" aria-label="关闭大图">关闭 ×</button></div><div class="artwork-scroll" id="artwork-scroll"><img id="artwork-image" alt=""></div></dialog>
-  <script src="project.js?v=3"></script>
+  <script src="project.js?v=1230-hd"></script>
 </body>
 </html>
